@@ -1,7 +1,8 @@
-phidata
-qdrant-client
-ollama
-pypdf 
-openai
-fastapi
-uvicorn
+fastapi==0.116.1
+ollama==0.5.3
+openai==1.101.0
+phidata==2.7.10
+pypdf==6.0.0
+qdrant-client==1.15.1
+uvicorn==0.35.0
+python-dotenv==1.0.0
