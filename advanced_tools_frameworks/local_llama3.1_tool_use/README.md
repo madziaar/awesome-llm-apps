@@ -1,46 +1,46 @@
-## 🦙 Local Llama3 Tool Use
-This Streamlit app demonstrates function calling with the local Llama3 model using Ollama. It allows users to interact with an AI assistant that can access specific tools based on user selection.
+# 🦙 Local Llama-3 Tool Use with Docker
 
-### Features
-- Utilizes local Llama3 model via Ollama as LLM
-- Integrates YFinance for stock data retrieval and SerpAPI for web search capabilities 
-- Dynamic tool selection through a user-friendly sidebar
-- Real-time chat interface with the AI assistant
+This Streamlit app demonstrates function calling with the local Llama3 model using Ollama. It allows users to interact with an AI assistant that can access specific tools based on user selection. This version is containerized with Docker.
 
-### How to get Started?
+## How to get Started?
 
-1. Clone the GitHub repository
+### Prerequisites
 
-```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
-cd local-llama3-tool-use
-```
-2. Install the required dependencies:
+*   [Docker](https://docs.docker.com/get-docker/) installed on your machine.
+*   [Ollama](https://ollama.ai/) installed and running with the `llama3` model pulled.
 
-```bash
-pip install -r requirements.txt
-```
+### Build and Run the Docker Container
 
-3. Get your OpenAI API Key
+1.  **Build the Docker image:**
 
-- Set up your SerpAPI API key: Export your SerpAPI API key as an environment variable.
-```bash
-export SERPAPI_API_KEY=your_api_key_here
-```
+    Open a terminal in this directory (`advanced_tools_frameworks/local_llama3.1_tool_use/`) and run the following command:
 
-4. Run the Streamlit App
-```bash
-streamlit run llama3_tool_use.py
-```
+    ```bash
+    docker build -t llama3-tool-use .
+    ```
+
+2.  **Run the Docker container:**
+
+    ```bash
+    docker run -it -p 8501:8501 llama3-tool-use
+    ```
+
+3.  **Enter your API Key:**
+
+    The container will prompt you to enter your `SERPAPI_API_KEY`. Paste your key and press Enter.
+
+4.  **Access the application:**
+
+    Open your web browser and go to [http://localhost:8501](http://localhost:8501).
 
 ## How it Works?
 
-1. **Tool Selection:** Users can select which tools (YFinance and/or SerpAPI) they want the assistant to use via checkboxes in the sidebar.
+1.  **Tool Selection:** Users can select which tools (YFinance and/or SerpAPI) they want the assistant to use via checkboxes in the sidebar.
 
-2. **Assistant Initialization:** The app initializes or updates the assistant based on the selected tools.
+2.  **Assistant Initialization:** The app initializes or updates the assistant based on the selected tools.
 
-3. **Chat Interface:** Users can ask questions through a chat input, and the assistant responds using the enabled tools.
+3.  **Chat Interface:** Users can ask questions through a chat input, and the assistant responds using the enabled tools.
 
-4. **Real-time Response:** The assistant's response is displayed in real-time, with a typing indicator.
+4.  **Real-time Response:** The assistant's response is displayed in real-time, with a typing indicator.
 
-5. **Tool Usage Display:** The app shows which tools are currently enabled in the sidebar.
+5.  **Tool Usage Display:** The app shows which tools are currently enabled in the sidebar.
